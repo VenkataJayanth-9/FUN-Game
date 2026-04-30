@@ -538,6 +538,20 @@ export class GameComplete extends Menu {
     this.game.music.changeTrack();
     this.game.gameComplete = true;
     saveFinalScore();
+
+    // Notify Eco-verse parent window when all levels are complete
+    if (window.opener) {
+      const finalScore = getFinalScore();
+      window.opener.postMessage(
+        {
+          type: "ECOVERSE_GAME_COMPLETE",
+          gameId: "runner",
+          score: finalScore,
+          passed: true,
+        },
+        "*"
+      );
+    }
   }
   draw(c) {
     super.draw(c);
